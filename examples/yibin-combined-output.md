@@ -514,6 +514,6 @@ tourist silhouette foreground, 3:2 night photography.
 
 ---
 
-*本文由 `travel-and-food-skill` (COMBO 模式) 自动生成 · 合并 [`travel-social-content`](https://github.com/YOUR_USER/travel-social-content) + [`food-social-content`](https://github.com/YOUR_USER/food-social-content) 两个 skill。*
+*本文由 `travel-and-food-skill` (COMBO 模式) 自动生成 · 合并 [`travel-social-content`](https://github.com/bethel-mark/travel-social-content) + [`food-social-content`](https://github.com/bethel-mark/food-social-content) 两个 skill。*
 
 > 遵守《人工智能生成合成内容标识办法》及平台规则。

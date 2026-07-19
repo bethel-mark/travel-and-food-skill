@@ -4,7 +4,7 @@
 
 ### ✨ 首发版（合并版）
 
-完整合并 [`travel-social-content`](https://github.com/YOUR_USER/travel-social-content) + [`food-social-content`](https://github.com/YOUR_USER/food-social-content) 两个 Skill：
+完整合并 [`travel-social-content`](https://github.com/bethel-mark/travel-social-content) + [`food-social-content`](https://github.com/bethel-mark/food-social-content) 两个 Skill：
 
 **架构亮点 — 双源 symlink**：
 - `references/` 6 个共用文件用 symlink 指向两个源仓库

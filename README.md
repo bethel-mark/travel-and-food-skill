@@ -4,8 +4,8 @@
 > 等于 `travel-social-content` + `food-social-content` 的合并版，但**一次调用**搞定。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Travel Skill](https://img.shields.io/badge/Built%20on-travel--social--content-blue)](https://github.com/YOUR_USER/travel-social-content)
-[![Food Skill](https://img.shields.io/badge/Built%20on-food--social--content-orange)](https://github.com/YOUR_USER/food-social-content)
+[![Travel Skill](https://img.shields.io/badge/Built%20on-travel--social--content-blue)](https://github.com/bethel-mark/travel-social-content)
+[![Food Skill](https://img.shields.io/badge/Built%20on-food--social--content-orange)](https://github.com/bethel-mark/food-social-content)
 
 ---
 
@@ -68,4 +68,4 @@
 
 ## 📜 License
 
-MIT · 与 [travel-social-content](https://github.com/YOUR_USER/travel-social-content) / [food-social-content](https://github.com/YOUR_USER/food-social-content) 同步。
+MIT · 与 [travel-social-content](https://github.com/bethel-mark/travel-social-content) / [food-social-content](https://github.com/bethel-mark/food-social-content) 同步。
