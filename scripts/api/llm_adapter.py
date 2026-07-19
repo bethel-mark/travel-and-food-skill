@@ -1,0 +1,1 @@
+../../../travel-social-content/scripts/api/llm_adapter.py

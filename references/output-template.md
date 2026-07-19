@@ -1,0 +1,1 @@
+../../travel-social-content/references/output-template.md

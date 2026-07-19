@@ -1,0 +1,1 @@
+../../travel-social-content/references/copywriting-formulas.md

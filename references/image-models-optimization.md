@@ -1,0 +1,1 @@
+../../travel-social-content/references/image-models-optimization.md

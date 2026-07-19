@@ -1,0 +1,1 @@
+../../food-social-content/references/food-photo-prompts.md

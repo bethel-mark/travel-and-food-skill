@@ -1,0 +1,1 @@
+../../food-social-content/examples/chengdu-output.md

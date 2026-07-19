@@ -1,0 +1,1 @@
+../../food-social-content/examples/changsha-output.md
