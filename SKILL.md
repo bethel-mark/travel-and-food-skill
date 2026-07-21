@@ -1,6 +1,7 @@
 ---
 name: travel-and-food-skill
 description: >
+  **支持 WebSearch 实时数据**（无联网时自动回退到 LLM 知识 + 速查档案）
   融合旅游 + 美食的社媒内容生成 Skill。当用户希望为某个城市同时产出「景点打卡 + 必吃探店」两份可发布的图文/视频内容时调用本 skill。智能判定用户的输入意图 —— 单旅游（5 个子景点）/ 单美食（5 个探店点 × 4 维度选店）/ 组合模式（先旅游后美食再合并成「3 天 2 夜」总览）。输入城市名（可附平台 + 风格 + 预算 + 场景），自动搜索爆款、提炼标签、生成 5 种风格的中英文对照文案与 AI 生图 Prompt、给出选店策略与发布建议，输出 1 份可复制粘贴的 Markdown 方案。 触发词：旅游美食、景点探店、城市打卡、travel food。 Use when 用户要求为某个城市同时产出景点打卡+美食探店。
 ---
 
@@ -59,13 +60,51 @@ description: >
 未匹配上：COMBO
 ```
 
-### Step 2 · 搜索 4 类信息（按模式）
+### Step 2 · 搜索信息（**联网 + 自动回退**）
+
+Skill 支持两种运行模式，**优先尝试联网，失败自动回退**：
+
+#### 🌐 模式 A：联网模式（WebSearch / WebFetch）
+
+当 Agent 支持 `WebSearch` / `WebFetch` 工具时调用：
+
+| 信息类型 | 推荐工具 | 搜索词模板 |
+|---|---|---|
+| 景点/餐厅基础信息 | WebSearch | `{目的地} 简介 {当前年}` |
+| 门票 / 开放时间 / 价格 | WebSearch | `{地点} 门票 开放时间 {当前年}` |
+| 爆款规律 | WebSearch | `{目的地} 小红书 爆款 {当前年}` |
+| 实时热门 | WebSearch | `{目的地} 热门话题 {当前月}` |
+| 实测信息 | WebFetch | 携程/小红书/抖音 URL |
+
+#### 📴 模式 B：离线模式（LLM 内建知识 + 速查档案）
+
+当 Agent **无 WebSearch 工具** 或 **联网失败**时自动回退：
+
+1. **首选**：本 skill 的速查档案（destinations.md）
+2. **兜底**：宿主 LLM 的预训练知识
+3. **补充**：用户提供的参考资料
+
+#### ⚙️ 回退触发条件
+
 ```
-TOURISM 模式查：景点 / 季节 / 门票 / 玩法
-FOOD    模式查：餐厅 / 必吃 / 人均 / 排队
-COMBO   模式查：以上 4 类 + 路线串接
+❌ 触发回退的条件（任一即触发）：
+  • Agent 工具列表中无 WebSearch / WebFetch
+  • WebSearch 调用返回 timeout / 403 / network error
+  • WebSearch 返回空结果
+  • 用户主动指定 web=false
 ```
 
+#### 🎛️ 用户控制参数
+
+| 参数 | 默认 | 行为 |
+|---|---|---|
+| `web=auto` | ✅ | 先尝试联网，失败自动回退到离线 |
+| `web=true` |   | 仅联网模式（失败时报错） |
+| `web=false` |   | 仅离线模式（跳过联网） |
+
+> 💡 **开源原则**：本 Skill 不内置任何 API Key，所有联网通过宿主 Agent 的 WebSearch 工具完成。零依赖 = 任何 Agent 即装即用，联网能力取决于 Agent 配置。
+
+详细策略：[`references/web-search-strategy.md`](references/web-search-strategy.md)
 ### Step 3 · 拆解 5 个核心点
 ```
 TOURISM 模式：5 个子景点（自然 + 人文 + 美食 + 季节 + 小众）
